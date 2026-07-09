@@ -5,7 +5,7 @@ A single-file-per-topic curriculum. Each item below is small enough to be its ow
 ---
 
 ## 1. Core Request Handling
-- Path / query / body params, validation edge cases
+- Path / query / body params
 - Pydantic models: validators, computed fields, nested models, generics
 - Dependency injection (`Depends`, sub-dependencies, cached dependencies)
 - Middleware (custom, ordering, short-circuiting)
