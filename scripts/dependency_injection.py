@@ -21,3 +21,11 @@ router = APIRouter(dependencies=[Depends(verify_api_key)])
 async def home(api_key: str = Depends(verify_api_key)): pass
 async def home(api_key: Annotated[str, Depends(verify_api_key)]): pass
 async def home(api_key: APIKeyDeb): pass
+
+# By default, cached
+@app.get('/')
+async def home(
+    api_key_1: str = Depends(verify_api_key),
+    api_key_2: str = Depends(verify_api_key),   # Cached
+    api_key_3: str = Depends(verify_api_key, use_cache=False),
+): pass
