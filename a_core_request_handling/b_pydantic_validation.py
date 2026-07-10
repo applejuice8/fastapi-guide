@@ -3,14 +3,18 @@ from pydantic import BaseModel, field_validator, model_validator, computed_field
 from datetime import date
 
 
+# ---------------------------------------------------------------------------
 # Nested model
+# ---------------------------------------------------------------------------
 class Student(BaseModel): pass
 
 class Teacher(BaseModel):
     students: list[Student]
 
 
+# ---------------------------------------------------------------------------
 # Field validator
+# ---------------------------------------------------------------------------
 class Product(BaseModel):
     name: str
 
@@ -26,7 +30,9 @@ class Product(BaseModel):
         return v.upper()
 
 
+# ---------------------------------------------------------------------------
 # Model validator (Validate relationship between multiple fields)
+# ---------------------------------------------------------------------------
 class Trip(BaseModel):
     start_date: date
     end_date: date
@@ -38,7 +44,9 @@ class Trip(BaseModel):
         return self
 
 
+# ---------------------------------------------------------------------------
 # Computed field
+# ---------------------------------------------------------------------------
 class Invoice(BaseModel):
     subtotal: float
     tax_rate: float
@@ -49,12 +57,16 @@ class Invoice(BaseModel):
         return self.subtotal * self.tax_rate
 
 
+# ---------------------------------------------------------------------------
 # Model config
+# ---------------------------------------------------------------------------
 class StrictInvoice(BaseModel):
     model_config = ConfigDict(extra='forbid')   # Default 'ignore'
 
 
+# ---------------------------------------------------------------------------
 # Usage
+# ---------------------------------------------------------------------------
 app = FastAPI()
 app.get('/')
 async def home(product: Product):

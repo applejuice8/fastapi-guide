@@ -8,7 +8,9 @@ from starlette.responses import JSONResponse
 app = FastAPI()
 
 
+# ---------------------------------------------------------------------------
 # Simple middleware (Calculate time taken)
+# ---------------------------------------------------------------------------
 @app.middleware('http')
 async def add_process_time_header(request: Request, call_next):
     start_time = time.perf_counter()
@@ -19,7 +21,9 @@ async def add_process_time_header(request: Request, call_next):
     return response
 
 
+# ---------------------------------------------------------------------------
 # Multiple middleware execution order (Inner to outer)
+# ---------------------------------------------------------------------------
 async def A(): pass
 async def B(): pass
 app.add_middleware(A)
@@ -27,7 +31,9 @@ app.add_middleware(B)
 # B -> A -> Route -> A -> B
 
 
+# ---------------------------------------------------------------------------
 # Short circuit (Block IPs)
+# ---------------------------------------------------------------------------
 BLOCKED_IPS = {'1.2.3.4'}
 MAINTENANCE_MODE = True
 
@@ -44,8 +50,9 @@ async def block_bad_ips(request: Request, call_next):
     return await call_next(request)
 
 
+# ---------------------------------------------------------------------------
 # Built in middleware
-
+# ---------------------------------------------------------------------------
 # Compress responses > 1000 bytes
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 

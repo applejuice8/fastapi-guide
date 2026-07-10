@@ -5,7 +5,9 @@ import time
 app = FastAPI()
 
 
-# Write log
+# ---------------------------------------------------------------------------
+# Simple background task (Log actions)
+# ---------------------------------------------------------------------------
 def write_log(msg: str):
     time.sleep(5)
     print(msg)
@@ -16,7 +18,9 @@ async def predict(background_tasks: BackgroundTasks):
     return {'prediction': 10}
 
 
+# ---------------------------------------------------------------------------
 # Multiple tasks (Background tasks are sequential)
+# ---------------------------------------------------------------------------
 def step_1():
     print('Step 1: Cooking')
     time.sleep(5)
