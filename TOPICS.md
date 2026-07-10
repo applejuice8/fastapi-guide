@@ -9,12 +9,12 @@ Check items off as you build a working example for each.
 ## 1. Core Request Handling
 - [ ] 1. Path / query / body params
 - [x] 2. Pydantic models: validators, computed fields, nested models, generics
-- [ ] 3. Dependency injection (`Depends`, sub-dependencies, cached dependencies)
-- [ ] 4. Middleware (custom, ordering, short-circuiting)
-- [ ] 5. Background tasks
-- [ ] 6. Lifespan events (startup/shutdown, resource init)
+- [x] 3. Dependency injection (`Depends`, sub-dependencies, cached dependencies)
+- [x] 4. Middleware (custom, ordering, short-circuiting)
+- [x] 5. Background tasks
+- [x] 6. Lifespan events (startup/shutdown, resource init)
 - [ ] 7. Custom exception handlers & problem-detail (RFC 7807) responses
-- [ ] 8. Request/response streaming
+- [x] 8. Request/response streaming
 - [ ] 9. Content negotiation (Accept headers, multiple response formats)
 - [ ] 10. Starlette internals: `Route`/`Mount` tree, how FastAPI wraps Starlette
 - [ ] 11. ASGI protocol mechanics: scope/receive/send, lifespan spec
