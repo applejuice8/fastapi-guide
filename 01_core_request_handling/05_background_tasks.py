@@ -9,7 +9,7 @@ app = FastAPI()
 # Simple background task (Log actions)
 # ---------------------------------------------------------------------------
 def write_log(msg: str):
-    time.sleep(5)
+    time.sleep(3)
     print(msg)
 
 @app.get('/predict')
