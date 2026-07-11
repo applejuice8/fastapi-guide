@@ -8,17 +8,33 @@ from typing import Annotated
 # ---------------------------------------------------------------------------
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    print("Server starting up...")
+    print('Server starting up...')
     yield
-    print("Server shutting down...")
+    print('Server shutting down...')
 
 
 app = FastAPI(lifespan=lifespan)
 
 
 # ---------------------------------------------------------------------------
+# Deprecated
+# ---------------------------------------------------------------------------
+@app.on_event('startup')
+async def startup():
+    print('Server starting up...')
+
+@app.on_event('shutdown')
+async def shutdown():
+    print('Server shutting down...')
+
+
+# ---------------------------------------------------------------------------
 # Load once at startup, predict many times at request time
 # ---------------------------------------------------------------------------
+'''
+- app.state is namespace object in FastAPI
+- Store application-level data
+'''
 class FakeMLModel:
     def load(self): pass
     def predict(self, text: str): pass

@@ -1,8 +1,14 @@
+'''
+- FastAPI builds entire response in memory, send when done
+- Streaming sends/receives data in chunks as it becomes available
+'''
+
+
 import asyncio
 import json
-import os
-from fastapi import FastAPI, UploadFile, File, Request
-from fastapi.responses import StreamingResponse, FileResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import StreamingResponse
+import httpx
 
 
 app = FastAPI()
@@ -12,7 +18,7 @@ app = FastAPI()
 # Simple stream
 # ---------------------------------------------------------------------------
 async def number_generator():
-    for i in range(5):
+    for i in range(10):
         yield f'chunk {i}\n'
         await asyncio.sleep(0.5)
 
@@ -50,3 +56,33 @@ async def chat():
     return StreamingResponse(llm_stream('hello'), media_type='text/plain')
 
 
+# ---------------------------------------------------------------------------
+# Producer, consumer
+# ---------------------------------------------------------------------------
+'''
+- If using synchronous, cannot consume own route
+- /stream will block the one and only thread handling requests
+- No additional thread to handle it (Waits forever)
+'''
+async def number_generator():
+    for i in range(10):
+        yield f'chunk {i}\n'
+        await asyncio.sleep(0.5)
+
+
+# Producer (Prints in server's terminal)
+@app.get('/stream')
+async def stream():
+    return StreamingResponse(number_generator(), media_type='text/plain')
+
+
+# Consumer (Prints in client's terminal)
+@app.get('/consume')
+async def consume(request: Request):
+    base_url = str(request.base_url)
+
+    async with httpx.AsyncClient(base_url=base_url) as client:
+        async with client.stream('GET', '/stream') as stream:
+            async for chunk in stream.aiter_text():
+                print(f'Received: {chunk}')
+    return {'status': 'Stream consumed'}

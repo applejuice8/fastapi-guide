@@ -3,8 +3,6 @@
 - Thin layer on top of Starlette (ASGI framework)
 - Every FastAPI app is a Starlette app
 - Starlette handles routing
-
-class FastAPI(Starlette):
 '''
 
 
