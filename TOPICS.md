@@ -13,13 +13,10 @@ Check items off as you build a working example for each.
 - [x] 4. Middleware (custom, ordering, short-circuiting)
 - [x] 5. Background tasks
 - [x] 6. Lifespan events (startup/shutdown, resource init)
-- [ ] 7. Custom exception handlers & problem-detail (RFC 7807) responses
-- [x] 8. Request/response streaming
-- [ ] 9. Content negotiation (Accept headers, multiple response formats)
-- [ ] 10. Starlette internals: `Route`/`Mount` tree, how FastAPI wraps Starlette
-- [ ] 11. ASGI protocol mechanics: scope/receive/send, lifespan spec
-- [ ] 12. Custom `APIRoute` classes for cross-cutting request logic
-- [ ] 13. `Request` object internals (state, stream reuse, form parsing)
+- [x] 7. Request/response streaming
+- [x] 8. Starlette internals: `Route`/`Mount` tree, how FastAPI wraps Starlette
+- [ ] 9. Custom `APIRoute` classes for cross-cutting request logic
+- [ ] 10. `Request` object internals (state, stream reuse, form parsing)
 
 ## 2. Authentication & Authorization
 - [ ] 1. API key auth
