@@ -15,11 +15,9 @@ Check items off as you build a working example for each.
 - [x] 6. Lifespan events (startup/shutdown, resource init)
 - [x] 7. Request/response streaming
 - [x] 8. Starlette internals: `Route`/`Mount` tree, how FastAPI wraps Starlette
-- [ ] 9. Custom `APIRoute` classes for cross-cutting request logic
-- [ ] 10. `Request` object internals (state, stream reuse, form parsing)
 
 ## 2. Authentication & Authorization
-- [ ] 1. API key auth
+- [x] 1. API key auth
 - [ ] 2. JWT (access + refresh, rotation, revocation lists)
 - [ ] 3. OAuth2 (password, client credentials, authorization code + PKCE)
 - [ ] 4. Session/cookie auth
